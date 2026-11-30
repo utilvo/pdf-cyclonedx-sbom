@@ -34,8 +34,7 @@ npx pdf-cyclonedx-sbom validate contract.cdx.json
 npx pdf-cyclonedx-sbom to-xml contract.cdx.json --out contract.cdx.xml
 ```
 
-## Maintainer
+## License & Maintainer
 
-Developed and maintained by **Islam Ayoub** at the **Utilvo Security & Document Engineering Lab** ([utilvo.com](https://utilvo.com)).
-- Live Zero-Upload Browser Studio: https://utilvo.github.io/pdf-cyclonedx-sbom/
-- Companion Inspector: [Utilvo PDF Metadata & XMP Inspector](https://utilvo.com/pdf-tools/pdf-metadata-inspector)
+Released under the [MIT License](./LICENSE). Maintained by Islam Ayoub ([Utilvo](https://utilvo.com)).
+- Interactive Browser Studio: https://utilvo.github.io/pdf-cyclonedx-sbom/
