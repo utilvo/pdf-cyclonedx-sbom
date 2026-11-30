@@ -1,0 +1,45 @@
+{
+  "name": "pdf-cyclonedx-sbom",
+  "version": "1.0.0",
+  "description": "Zero-dependency ECMA-424 CycloneDX v1.6 SBOM & CBOM generator, BSI TR-03183-2 / CISA validator, and JSON-to-XML serializer for ISO 32000 PDF documents.",
+  "type": "module",
+  "main": "./src/index.js",
+  "bin": {
+    "pdf-cyclonedx-sbom": "src/cli.js"
+  },
+  "files": [
+    "src/",
+    "LICENSE",
+    "SECURITY.md",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/cyclonedx.test.js"
+  },
+  "keywords": [
+    "cyclonedx",
+    "sbom",
+    "cbom",
+    "pdf",
+    "iso-32000",
+    "owasp",
+    "ecma-424",
+    "pades",
+    "cryptography",
+    "supply-chain-security"
+  ],
+  "author": {
+    "name": "Islam Ayoub (Utilvo Security & Document Engineering Lab)",
+    "email": "info@utilvo.com",
+    "url": "https://utilvo.com"
+  },
+  "license": "MIT",
+  "homepage": "https://utilvo.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/utilvo/pdf-cyclonedx-sbom.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pdf-cyclonedx-sbom — ISO 32000 PDF CycloneDX v1.6 SBOM &amp; CBOM Generator &amp; Validator</title>
+  <meta name="description" content="Zero-upload browser & CLI toolkit generating ECMA-424 CycloneDX v1.6 SBOM & Cryptography Bills of Materials (CBOM) from PDF documents, with BSI TR-03183-2, CISA 2026 & post-quantum crypto validation." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none';" />
+  <link rel="stylesheet" href="./web/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="pill">ECMA-424 CycloneDX v1.6 · SBOM + CBOM · BSI TR-03183-2 &amp; CISA 2026</div>
+      <h1>PDF &amp; Document CycloneDX v1.6 SBOM / CBOM Generator &amp; Validator</h1>
+      <p>
+        Open-source client-side studio and Node.js CLI (<code>npx pdf-cyclonedx-sbom</code>) that extracts producer toolchains (<code>purl</code>), embedded font binaries, encryption ciphers (AES-256 / RC4), and PKCS#7 / PAdES signature ASN.1 OIDs into valid <strong>CycloneDX v1.6 JSON &amp; XML</strong> manifests. 100% local in-browser processing — zero file uploads, no signup.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Generate SBOM + CBOM from PDF or Audit Existing CycloneDX JSON</h2>
+      <div id="dropzone" class="dropzone">
+        <p style="margin:0 0 10px;font-weight:600;">
+          Drag &amp; drop an ISO 32000 <code>.pdf</code> file or CycloneDX <code>.cdx.json</code> file here (100% local <code>Uint8Array</code> memory; <code>connect-src 'none'</code>)
+        </p>
+        <input type="file" id="file-input" accept=".pdf,.json" hidden />
+        <button type="button" id="btn-browse" class="btn btn-primary">Select Local PDF or CycloneDX JSON</button>
+      </div>
+      <div>
+        <strong style="font-size:13px;color:#475467;">Instant Verification Fixtures:</strong>
+        <div class="btn-row">
+          <button type="button" id="btn-sample-pades" class="btn">Load Signed PAdES AES-256 + SHA-256/RSA PDF</button>
+          <button type="button" id="btn-sample-legacy" class="btn">Load Legacy RC4-128 + SHA-1/MD5 PDF (Policy Fail)</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="workspace" hidden>
+      <div class="kpi-row">
+        <div class="kpi"><strong id="kpi-spec">CycloneDX 1.6</strong><span>Specification Version</span></div>
+        <div class="kpi"><strong id="kpi-score">100 / 100</strong><span>BSI TR-03183-2 &amp; CISA Score</span></div>
+        <div class="kpi"><strong id="kpi-components">0</strong><span>Toolchain &amp; Font Components (SBOM)</span></div>
+        <div class="kpi"><strong id="kpi-crypto">0</strong><span>Cryptographic Assets (CBOM)</span></div>
+      </div>
+
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h2 style="margin:0;">2. Inventoried SBOM Components &amp; CBOM Cryptographic Primitives</h2>
+          <span id="source-label" style="font-size:13px;color:#475467;font-weight:600;"></span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Component / Algorithm</th>
+              <th>Version</th>
+              <th>Package URL (purl) / ASN.1 OID &amp; NIST Quantum Level</th>
+            </tr>
+          </thead>
+          <tbody id="components-tbody"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>3. ECMA-424, BSI TR-03183-2, CISA 2026 &amp; Post-Quantum CBOM Policy Evaluation</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule / Standard</th>
+              <th>Evaluation Detail</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="findings-tbody"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <h2 style="margin:0;">4. Generated CycloneDX v1.6 Manifest (JSON &amp; XML Transform)</h2>
+          <div class="btn-row" style="margin:0;">
+            <button type="button" id="btn-show-json" class="btn">Preview JSON</button>
+            <button type="button" id="btn-show-xml" class="btn">Preview XML</button>
+            <button type="button" id="btn-dl-json" class="btn btn-primary">Download .cdx.json</button>
+            <button type="button" id="btn-dl-xml" class="btn btn-primary">Download .cdx.xml</button>
+          </div>
+        </div>
+        <pre id="bom-preview"></pre>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;">
+      <div>
+        <strong>pdf-cyclonedx-sbom (v1.0.0)</strong> — Free &amp; Open-Source Software under the <strong>MIT License</strong>.<br />
+        Maintained by the <a href="https://utilvo.com" target="_blank" rel="noopener">Utilvo Document &amp; Security Engineering Lab</a>.
+      </div>
+      <div>
+        Source &amp; CLI: <a href="https://github.com/utilvo/pdf-cyclonedx-sbom" target="_blank" rel="noopener">github.com/utilvo/pdf-cyclonedx-sbom</a> ·
+        Companion Inspector: <a href="https://utilvo.com/pdf-tools/pdf-metadata-inspector" target="_blank" rel="noopener">PDF Metadata &amp; XMP Inspector</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./web/app.js"></script>
+</body>
+</html>
